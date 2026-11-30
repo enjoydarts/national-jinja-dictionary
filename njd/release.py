@@ -29,7 +29,8 @@ def licensed_reference_credits(refs):
 
 
 def _input_hashes(data_dir):
-    paths=sorted((data_dir/'sources').glob('*.json'))
+    from njd.canonical import source_file_paths
+    paths=source_file_paths(data_dir)
     paths += [data_dir/name for name in ('manifest.json','decisions.json','identities.json','locations.json','corrections.json','reviews.json','source_aliases.json','source_catalog.json','reading_research.json') if (data_dir/name).exists()]
     return {str(p.relative_to(data_dir)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
@@ -78,7 +79,7 @@ def create_release(data_dir,output_dir,version,source_commit,changelog=None,prev
             value=load_dataset(path);ensure_public_metadata(value)
             write_json(destination/name,value)
     source=dict(version=version,source_commit=source_commit,
-        canonical_location='repository data/sources/*.json',
+        canonical_location='repository data/sources/',
         effective_data_sha256=hashlib.sha256(json_bytes(data)).hexdigest(),
         data_files=initial_inputs,
         generation='offline from committed canonical data; no crawling during release',

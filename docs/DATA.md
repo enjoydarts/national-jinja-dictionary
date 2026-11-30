@@ -2,7 +2,9 @@
 
 ## 正本と生成物
 
-[`data/sources/`](../data/sources/)に都道府県ごとの正本を1ファイルずつ置きます。各ファイルは`schema_version=3`・`prefecture_code`・`sources`を持ちます。`sources`内の各情報源に`facilities`・`entries`・`collection`があり、各施設・登録の採用値と、`source_record`の原観測、`judgments`の根拠付き判断を管理します。登録の調査履歴は同じレコードの`research`にあります。`research_index.json`は全国共通の調査索引です。
+[`data/sources/`](../data/sources/)に都道府県ごとの正本を1ファイルずつ置きます。各ファイルは`schema_version=3`・`prefecture_code`・`sources`を持ちます。`sources`内の各情報源に`facilities`・`entries`・`collection`があり、各施設・登録の採用値と、`source_record`の原観測、`judgments`の根拠付き判断を管理します。登録の調査履歴は同じレコードの`research`にあります。
+
+全国共通の`research_index.json`は`schema_version=4`です。外部資料の調査試行（`external_source_attempts`）と全国の保留登録の再照合（`nationwide_pending_registration_rechecks`）は、[`data/sources/research/`](../data/sources/research/)の連番付きJSON配列に保存します。`research_history_parts`に各履歴のファイル数を記録し、読み込み時は連番順に配列を復元します。ファイルはUTF-8で約8 MiBを目安とし、一つの履歴項目は一つのファイルに収めます。版3の一体型索引も読み取りに対応しています。
 
 正本ローダーは原観測と判断を既存の検証器へ投影して採用値と照合します。旧補正ファイルは読み足しません。各IMEと管理用JSON・CSVは、この検証済みの共通データから直接出力します。
 

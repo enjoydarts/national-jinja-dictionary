@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -104,6 +105,73 @@ class CanonicalTests(unittest.TestCase):
                 migrate(root, destination)
             self.assertFalse(destination.exists())
 
+    def test_v3_migration_splits_national_histories_and_preserves_prefecture_bytes(self):
+        from njd.canonical import _pack, export_legacy, install_migration, migrate, update_repository
+        with tempfile.TemporaryDirectory() as td:
+            original, data, proposal, research = self.setup_repository(td)
+            research['external_source_attempts'] = [{'id': str(i), 'reason': '履歴' * 20} for i in range(3)]
+            catalog = {'prefectures': [], 'nationwide_pending_registration_rechecks': [{'id': '全国'}]}
+            legacy = {'sources/example.json': data, 'reading_research.json': research,
+                      'source_catalog.json': catalog, 'corrections.json': proposal}
+            documents, index = _pack(legacy)
+            prefecture = original / PREFECTURE_FILE
+            (original / 'sources/example.json').unlink()
+            (original / 'corrections.json').unlink()
+            (original / 'reading_research.json').unlink()
+            write_json(prefecture, dict(schema_version=3, prefecture_code='11', sources=documents))
+            write_json(original / 'sources/research_index.json', dict(index, schema_version=3))
+            before = prefecture.read_bytes()
+            self.assertEqual(export_legacy(original), legacy)
+
+            destination = Path(td) / 'new'
+            with patch('njd.canonical.RESEARCH_HISTORY_PART_BYTES', 250):
+                migrate(original, destination)
+                history = destination / 'sources/research'
+                parts = sorted(history.glob('external_source_attempts-*.json'))
+                self.assertGreater(len(parts), 1)
+                self.assertTrue(all(p.stat().st_size <= 250 for p in parts))
+                self.assertEqual([item for path in parts for item in load_dataset(path)],
+                                 research['external_source_attempts'])
+                self.assertEqual(load_dataset(history / 'nationwide_pending_registration_rechecks-001.json'),
+                                 catalog['nationwide_pending_registration_rechecks'])
+                self.assertEqual(export_legacy(destination), legacy)
+                self.assertEqual((destination / PREFECTURE_FILE).read_bytes(), before)
+                install_migration(original, destination)
+                self.assertEqual(prefecture.read_bytes(), before)
+
+                def append_attempt(metadata):
+                    metadata['reading_research.json']['external_source_attempts'].append({'id': '追記'})
+
+                update_repository(original, append_attempt)
+                research['external_source_attempts'].append({'id': '追記'})
+                self.assertEqual(export_legacy(original), legacy)
+                self.assertEqual(prefecture.read_bytes(), before)
+
+    def test_split_index_rejects_missing_or_unlisted_history(self):
+        from njd.canonical import load_effective, migrate
+        with tempfile.TemporaryDirectory() as td:
+            root, _, _, _ = self.setup_repository(td)
+            destination = Path(td) / 'new'
+            migrate(root, destination)
+            history = destination / 'sources/research'
+            part = history / 'external_source_attempts-001.json'
+            orphan = history / 'external_source_attempts-002.json'
+            original = part.read_bytes()
+            write_json(orphan, [{'id': '重複'}])
+            with self.assertRaisesRegex(ValueError, 'research history'):
+                load_effective(destination)
+            orphan.unlink()
+            part.unlink()
+            with self.assertRaisesRegex(ValueError, 'research history'):
+                load_effective(destination)
+            part.write_bytes(original)
+            index_path = destination / 'sources/research_index.json'
+            index = load_dataset(index_path)
+            index['metadata']['reading_research.json']['external_source_attempts'] = []
+            write_json(index_path, index)
+            with self.assertRaisesRegex(ValueError, 'research history'):
+                load_effective(destination)
+
     def test_cli_and_release_read_only_the_new_canonical_sources(self):
         import contextlib
         import io
@@ -125,6 +193,9 @@ class CanonicalTests(unittest.TestCase):
                                  'かくうじんじゃ\t架空神社\t固有名詞\n'.encode())
                 provenance = __import__('json').loads(archive.read('SOURCE.json'))
                 self.assertIn('sources/research_index.json', provenance['data_files'])
+                history = 'sources/research/external_source_attempts-001.json'
+                self.assertEqual(provenance['data_files'][history],
+                                 hashlib.sha256((destination / history).read_bytes()).hexdigest())
                 self.assertNotIn('corrections.json', provenance['data_files'])
 
     def test_normal_generation_requires_explicit_migration_of_legacy_inputs(self):

@@ -15,11 +15,18 @@ import re
 import shutil
 import tempfile
 
-from njd.storage import load_dataset, write_json
+from njd.storage import json_bytes, load_dataset, write_json
 
 INDEX = 'research_index.json'
+RESEARCH_INDEX_SCHEMA = 4
 PREFECTURE_SCHEMA = 3
 SOURCE_SCHEMA = 2
+RESEARCH_DIR = 'research'
+RESEARCH_HISTORY_PART_BYTES = 8 * 1024 * 1024
+RESEARCH_HISTORIES = {
+    'external_source_attempts': 'reading_research.json',
+    'nationwide_pending_registration_rechecks': 'source_catalog.json',
+}
 LEGACY = ('locations.json', 'corrections.json', 'reviews.json', 'decisions.json',
           'identities.json', 'source_aliases.json', 'reading_research.json',
           'source_catalog.json', 'manifest.json')
@@ -86,30 +93,70 @@ def _prefecture_key(code):
     return SOURCE_KEYS[int(code) - 1]
 
 
+def source_file_paths(root):
+    """List the JSON inputs used for canonical reading and provenance."""
+    sources = Path(root) / 'sources'
+    return sorted([*sources.glob('*.json'), *(sources / RESEARCH_DIR).glob('*.json')])
+
+
+def _history_part_name(history, part):
+    return f'{history}-{part:03d}.json'
+
+
+def _read_research_histories(index, paths):
+    counts = index.pop('research_history_parts', None)
+    if (not isinstance(counts, dict) or counts.keys() - RESEARCH_HISTORIES.keys()
+            or any(type(count) is not int or not 1 <= count <= len(paths) for count in counts.values())):
+        raise ValueError('invalid research history part counts')
+    expected = {history: [_history_part_name(history, part) for part in range(1, count + 1)]
+                for history, count in counts.items()}
+    if set(paths) != {name for names in expected.values() for name in names}:
+        raise ValueError('research history files differ from index')
+    for history, names in expected.items():
+        document = index['metadata'].get(RESEARCH_HISTORIES[history])
+        if not isinstance(document, dict) or history in document:
+            raise ValueError('invalid or duplicate research history metadata: ' + history)
+        rows = []
+        for name in names:
+            part = load_dataset(paths[name])
+            if not isinstance(part, list) or not part:
+                raise ValueError('invalid research history part: ' + name)
+            rows.extend(part)
+        document[history] = rows
+
+
 def _read(root):
     root = Path(root)
     if not is_canonical(root):
         raise ValueError('canonical data required; run python3 -m njd.canonical migrate')
     if any((root / name).exists() for name in LEGACY) or (root / 'common.json').exists():
         raise ValueError('legacy inputs coexist with canonical data; two editable authorities are forbidden')
-    index = load_dataset(root / 'sources' / INDEX)
-    if not isinstance(index, dict):
+    sources_dir = root / 'sources'
+    index = load_dataset(sources_dir / INDEX)
+    if not isinstance(index, dict) or not isinstance(index.get('metadata'), dict):
         raise ValueError('invalid canonical index')
     version = index.get('schema_version')
-    if version not in (SOURCE_SCHEMA, PREFECTURE_SCHEMA) or index.get('kind') != 'canonical_index':
+    if version not in (SOURCE_SCHEMA, PREFECTURE_SCHEMA, RESEARCH_INDEX_SCHEMA) or index.get('kind') != 'canonical_index':
         raise ValueError('invalid canonical index')
+    path_list = source_file_paths(root)
+    research_paths = {path.name: path for path in path_list if path.parent == sources_dir / RESEARCH_DIR}
+    if version == RESEARCH_INDEX_SCHEMA:
+        _read_research_histories(index, research_paths)
+    elif research_paths or 'research_history_parts' in index:
+        raise ValueError('research history parts require the split canonical index')
+    prefecture_files = version != SOURCE_SCHEMA
     documents = {}
-    for path in sorted((root / 'sources').glob('*.json')):
-        if path.name == INDEX:
+    for path in path_list:
+        if path.parent != sources_dir or path.name == INDEX:
             continue
         document = load_dataset(path)
         if not isinstance(document, dict):
             raise ValueError('invalid canonical data file: ' + path.stem)
-        if version == PREFECTURE_SCHEMA:
+        if prefecture_files:
             code = document.get('prefecture_code')
             sources = document.get('sources')
             if (set(document) != {'schema_version', 'prefecture_code', 'sources'}
-                    or document['schema_version'] != version or _prefecture_key(code) != path.stem
+                    or document['schema_version'] != PREFECTURE_SCHEMA or _prefecture_key(code) != path.stem
                     or not isinstance(sources, dict) or not sources):
                 raise ValueError('invalid canonical prefecture file: ' + path.stem)
         else:
@@ -118,7 +165,7 @@ def _read(root):
             if (not isinstance(doc, dict) or doc.get('schema_version') != SOURCE_SCHEMA
                     or doc.get('collection', {}).get('source_key') != key or key in documents):
                 raise ValueError('invalid or duplicate canonical source: ' + key)
-            if version == PREFECTURE_SCHEMA and (doc['collection'].get('prefecture_code') != code
+            if prefecture_files and (doc['collection'].get('prefecture_code') != code
                     or any(f.get('prefecture_code') != code for f in doc['facilities'])):
                 raise ValueError('canonical source belongs to another prefecture: ' + key)
             documents[key] = doc
@@ -337,7 +384,7 @@ def initialize(root):
     """Start a new empty canonical repository; never implicitly convert old data."""
     root = Path(root)
     with repository_lock(root, exclusive=True):
-        if any((root / name).exists() for name in LEGACY) or list((root / 'sources').glob('*.json')):
+        if any((root / name).exists() for name in LEGACY) or source_file_paths(root):
             raise ValueError('existing inputs require explicit migration')
         documents, index = _pack({})
         _write_sources(root / 'sources', documents, index)
@@ -351,7 +398,10 @@ def _commit_sources(root, documents, index, *, retire_legacy=False):
     retired = []
     try:
         _write_sources(stage / 'sources', documents, index)
-        _validate(*_read(stage))
+        saved_documents, saved_index = _read(stage)
+        if saved_documents != documents or saved_index != dict(index, schema_version=RESEARCH_INDEX_SCHEMA):
+            raise ValueError('canonical write would lose source or editorial information')
+        _validate(saved_documents, saved_index)
         write_json(journal, dict(stage=stage.name))
         (root / 'sources').rename(stage / 'previous')
         moved = True
@@ -412,7 +462,7 @@ def update_repository(root, change, *, apply=True):
     root = Path(root)
     with repository_lock(root, exclusive=True):
         documents, index = _read(root)
-        if index['schema_version'] != PREFECTURE_SCHEMA:
+        if index['schema_version'] == SOURCE_SCHEMA:
             raise ValueError('migrate source-based canonical data before updating it')
         previous = _validate(documents, index)
         legacy = _project(documents, index)
@@ -444,7 +494,7 @@ def update_repository(root, change, *, apply=True):
                             record['research'].setdefault('resolution_history', []).append(resolution)
                             record['research']['resolution'] = resolution
         _validate(after, new_index)
-        if apply and (after != documents or new_index != index):
+        if apply and (after != documents or new_index != dict(index, schema_version=RESEARCH_INDEX_SCHEMA)):
             _commit_sources(root, after, new_index)
         return result
 
@@ -569,7 +619,7 @@ def _pack(legacy):
         if key not in documents:
             raise ValueError('unmatched identity source: ' + key)
         documents[key]['identity_links'] = metadata['identities.json'].pop(key)
-    index = dict(schema_version=PREFECTURE_SCHEMA, kind='canonical_index', source_keys=sorted(documents), metadata=metadata,
+    index = dict(schema_version=RESEARCH_INDEX_SCHEMA, kind='canonical_index', source_keys=sorted(documents), metadata=metadata,
         metadata_basis='Inherited collection/research snapshots, including old counts and hashes; generate current counts from adopted records.')
     research = metadata.get('reading_research.json')
     if research is not None:
@@ -600,6 +650,43 @@ def _pack(legacy):
     return documents, index
 
 
+def _history_parts(rows):
+    part = []
+    size = len(b'[\n]\n')
+    for row in rows:
+        encoded = json_bytes(row)
+        # Each line is indented two more spaces inside the enclosing array.
+        row_size = len(encoded) + 2 * encoded.count(b'\n')
+        if part and size + 1 + row_size > RESEARCH_HISTORY_PART_BYTES:
+            yield part
+            part = []
+            size = len(b'[\n]\n')
+        size += row_size + bool(part)
+        part.append(row)
+    if part:
+        yield part
+
+
+def _write_research_index(destination, index):
+    metadata = dict(index['metadata'])
+    counts = {}
+    for history, owner in RESEARCH_HISTORIES.items():
+        document = metadata.get(owner, {})
+        if history not in document:
+            continue
+        rows = document[history]
+        if not isinstance(rows, list):
+            raise ValueError('invalid research history: ' + history)
+        if not rows:
+            continue
+        metadata[owner] = {key: value for key, value in document.items() if key != history}
+        for number, part in enumerate(_history_parts(rows), 1):
+            write_json(destination / RESEARCH_DIR / _history_part_name(history, number), part)
+            counts[history] = number
+    write_json(destination / INDEX, dict(index, schema_version=RESEARCH_INDEX_SCHEMA,
+                                        metadata=metadata, research_history_parts=counts))
+
+
 def _write_sources(destination, documents, index):
     prefectures = {}
     for key, document in documents.items():
@@ -609,11 +696,11 @@ def _write_sources(destination, documents, index):
         prefecture['sources'][key] = document
     for key, prefecture in prefectures.items():
         write_json(destination / (key + '.json'), prefecture)
-    write_json(destination / INDEX, dict(index, schema_version=PREFECTURE_SCHEMA))
+    _write_research_index(destination, index)
 
 
 def _migration_paths(root):
-    return sorted((root / 'sources').glob('*.json')) + [root / name for name in LEGACY if (root / name).exists()]
+    return source_file_paths(root) + [root / name for name in LEGACY if (root / name).exists()]
 
 
 def _migration_snapshot(root):
@@ -621,7 +708,7 @@ def _migration_snapshot(root):
 
 
 def migrate(root, destination):
-    """Convert source-based v1 or v2 data into one file per prefecture."""
+    """Stage the current prefecture files and split national research histories."""
     root = Path(root); destination = Path(destination)
     if destination.exists():
         raise ValueError('migration destination must not exist')
@@ -629,8 +716,8 @@ def migrate(root, destination):
         before = _migration_snapshot(root)
         if is_canonical(root):
             documents, index = _read(root)
-            if index['schema_version'] != SOURCE_SCHEMA:
-                raise ValueError('migration input already uses prefecture files')
+            if index['schema_version'] == RESEARCH_INDEX_SCHEMA:
+                raise ValueError('migration input already uses the split research index')
         else:
             if not any(path.parent == root / 'sources' for path in before):
                 raise ValueError('no source collections to migrate')
@@ -641,7 +728,7 @@ def migrate(root, destination):
         temporary = Path(tempfile.mkdtemp(prefix='.canonical-migrate-', dir=destination.parent))
         try:
             _write_sources(temporary / 'sources', documents, index)
-            if _read(temporary) != (documents, dict(index, schema_version=PREFECTURE_SCHEMA)):
+            if _read(temporary) != (documents, dict(index, schema_version=RESEARCH_INDEX_SCHEMA)):
                 raise ValueError('prefecture migration would lose source or editorial information')
             if before != _migration_snapshot(root):
                 raise ValueError('migration inputs changed during review')
@@ -659,7 +746,7 @@ def install_migration(root, migrated):
     root = Path(root)
     with repository_lock(migrated):
         documents, index = _read(migrated)
-        if index['schema_version'] != PREFECTURE_SCHEMA:
+        if index['schema_version'] == SOURCE_SCHEMA:
             raise ValueError('installation requires a reviewed prefecture migration')
         _validate(documents, index)
     with repository_lock(root, exclusive=True):
@@ -669,7 +756,10 @@ def install_migration(root, migrated):
             matches = actual == _project(documents, index)
             del actual
         else:
-            matches = _read(root) == (documents, dict(index, schema_version=SOURCE_SCHEMA))
+            current_documents, current_index = _read(root)
+            matches = (current_documents == documents
+                       and current_index == dict(index, schema_version=current_index['schema_version']))
+            del current_documents, current_index
         if not matches:
             raise ValueError('migration input has changed; regenerate and review before installation')
         _commit_sources(root, documents, index, retire_legacy=legacy)
