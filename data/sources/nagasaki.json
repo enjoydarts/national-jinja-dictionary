@@ -62756,12 +62756,76 @@
           "surface": "山祇神社"
         },
         {
-          "checked_at": "2026-11-10T12:26:21.621548+00:00",
+          "checked_at": "2026-11-30T08:17:32.219290+00:00",
           "evidence": "table[1] tr[14]: 名称=田ノ浦神社; 掲載読み=; 所在地=五島市田ノ浦町308番地",
           "facility_id": "171e77de-4a0e-5640-ae97-c6db6129d73a",
           "fetched_at": "2026-11-10T12:26:21.621548+00:00",
           "id": "84ba30e8-499a-5eb1-83ff-cf328d32730c",
-          "judgments": {},
+          "judgments": {
+            "corrections": {
+              "changes": {
+                "reading": "たのうらじんじゃ"
+              },
+              "expected_source_hash": "85a26a3e94a4bf41188a5a5bb5a97170d24fa7dfbe7a95b12163618b3d41ba40",
+              "facility_id": "171e77de-4a0e-5640-ae97-c6db6129d73a",
+              "identity_match": {
+                "agency_address": "五島市田ノ浦町308番地",
+                "agency_name": "田ノ浦神社",
+                "reference_address": "長崎県五島市田ﾉ浦町308番",
+                "reference_name": "田ノ浦神社"
+              },
+              "original": {
+                "address": "五島市田ノ浦町308番地",
+                "listing_url": "https://nagasaki-jinjacho.or.jp/shimogotou.html",
+                "name_raw": "田ノ浦神社",
+                "reading_raw": ""
+              },
+              "reason": "個別紹介の全文かなと田ﾉ浦町308番を、神社庁と現行法人個票の田ノ浦町308番地に照合。",
+              "references": [
+                {
+                  "address_raw": "長崎県五島市田ﾉ浦町308番",
+                  "checked_at": "2026-11-30T08:17:32.219290+00:00",
+                  "excerpt": "田ノ浦神社 ／ たのうらじんじゃ ／ 長崎県五島市田ﾉ浦町308番",
+                  "locator": "主見出しの神社名・全文かな・所在地",
+                  "name_raw": "田ノ浦神社",
+                  "page_hash": "75ccbe5086f7026f67f1b04b765af68e5d092fe8ff356f9c14250f3588f91b43",
+                  "reading_raw": "たのうらじんじゃ",
+                  "reading_scope": "full_name",
+                  "source_kind": "independent_editorial_reference",
+                  "terms_url": "https://jinjafan.jp/guide/terms/",
+                  "title": "神社ファン・田ノ浦神社",
+                  "url": "https://jinjafan.jp/4200798/"
+                },
+                {
+                  "address_raw": "長崎県五島市田ノ浦町３０８番地",
+                  "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                  "checked_at": "2026-11-30T08:17:34.459535+00:00",
+                  "corporate_number": "2310005006942",
+                  "excerpt": "田ノ浦神社 ／ 長崎県五島市田ノ浦町３０８番地",
+                  "locator": "最新情報の商号・主たる事務所の所在地",
+                  "name_raw": "田ノ浦神社",
+                  "page_hash": "f7938a5d7972857f531d2d7baee3a3100174c088ab6d97c60ccb92d809c186f8",
+                  "source_kind": "government_corporate_register",
+                  "source_publisher": "国税庁",
+                  "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                  "title": "国税庁法人番号公表サイト・田ノ浦神社",
+                  "url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2310005006942"
+                },
+                {
+                  "address_raw": "五島市田ノ浦町308番地",
+                  "checked_at": "2026-11-10T12:26:21.621548+00:00",
+                  "excerpt": "田ノ浦神社 ／ 五島市田ノ浦町308番地",
+                  "locator": "table[1] tr[14]",
+                  "name_raw": "田ノ浦神社",
+                  "page_hash": "c61a0076d5684bc0689137e891c23a5e631a85966c169397707294212f3d80ec",
+                  "source_kind": "official_agency",
+                  "title": "神社庁の掲載原欄",
+                  "url": "https://nagasaki-jinjacho.or.jp/shimogotou.html"
+                }
+              ],
+              "status": "verified"
+            }
+          },
           "listing_url": "https://nagasaki-jinjacho.or.jp/shimogotou.html",
           "name_raw": "田ノ浦神社",
           "normalization": [
@@ -62769,11 +62833,11 @@
             "katakana to hiragana"
           ],
           "page_hash": "c61a0076d5684bc0689137e891c23a5e631a85966c169397707294212f3d80ec",
-          "reading": "",
+          "reading": "たのうらじんじゃ",
           "reading_raw": "",
-          "reading_source_kind": "agency",
-          "reading_url": "https://nagasaki-jinjacho.or.jp/shimogotou.html",
-          "reason": "missing agency reading",
+          "reading_source_kind": "reference",
+          "reading_url": "https://jinjafan.jp/4200798/",
+          "reason": "",
           "research": {
             "additional_source_reviews": [
               {
@@ -62833,6 +62897,20 @@
             "prefecture_code": "42",
             "reading_raw": "",
             "reason": "missing agency reading",
+            "resolution": {
+              "previous_status": "pending",
+              "reading": "たのうらじんじゃ",
+              "reason": "",
+              "status": "verified"
+            },
+            "resolution_history": [
+              {
+                "previous_status": "pending",
+                "reading": "たのうらじんじゃ",
+                "reason": "",
+                "status": "verified"
+              }
+            ],
             "status": "unfinished",
             "surface": "田ノ浦神社",
             "wikipedia_article_refs": [],
@@ -62863,7 +62941,7 @@
             "status": "pending",
             "surface": "田ノ浦神社"
           },
-          "status": "pending",
+          "status": "verified",
           "surface": "田ノ浦神社"
         },
         {
@@ -65006,12 +65084,91 @@
           "surface": "金刀比羅神社"
         },
         {
-          "checked_at": "2026-11-10T12:26:21.621548+00:00",
+          "checked_at": "2026-11-30T08:17:32.371553+00:00",
           "evidence": "table[1] tr[31]: 名称=和布崎神社; 掲載読み=; 所在地=五島市奥浦町1514番地",
           "facility_id": "2fe2c0a4-6ad1-5c2a-aeee-27512fadc790",
           "fetched_at": "2026-11-10T12:26:21.621548+00:00",
           "id": "866282b7-32dc-5ad1-95cd-4fc9f31973e8",
-          "judgments": {},
+          "judgments": {
+            "corrections": {
+              "changes": {
+                "reading": "めざきじんじゃ"
+              },
+              "expected_source_hash": "3eb6340b750acabe11ffcd0bc24fa11bc5ba8407f6d5e11222760af6575c0844",
+              "facility_id": "2fe2c0a4-6ad1-5c2a-aeee-27512fadc790",
+              "identity_match": {
+                "agency_address": "五島市奥浦町1514番地",
+                "agency_name": "和布崎神社",
+                "reference_address": "長崎県五島市奥浦町１５１４番地",
+                "reference_name": "和布崎神社"
+              },
+              "original": {
+                "address": "五島市奥浦町1514番地",
+                "listing_url": "https://nagasaki-jinjacho.or.jp/shimogotou.html",
+                "name_raw": "和布崎神社",
+                "reading_raw": ""
+              },
+              "reason": "長崎県神社庁と法人個票の奥浦町1514番地が一致。個票の外字画像「和布﨑神社」を目視し、個票の全文フリガナを採用。五島の観光記事は語幹の確認に使用。",
+              "references": [
+                {
+                  "address_raw": "長崎県五島市奥浦町１５１４番地",
+                  "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                  "checked_at": "2026-11-30T08:17:32.371553+00:00",
+                  "corporate_number": "9310005006993",
+                  "excerpt": "和布崎神社 ／ メザキジンジャ ／ 長崎県五島市奥浦町１５１４番地",
+                  "locator": "最新情報の商号・主たる事務所の所在地・フリガナ",
+                  "name_raw": "和布崎神社",
+                  "page_hash": "19866b2029c7077520acfb5aa5f247fa9de105e3d9adab4b90d99044072cbcc7",
+                  "reading_raw": "メザキジンジャ",
+                  "reading_scope": "full_name",
+                  "source_kind": "government_corporate_register",
+                  "source_publisher": "国税庁",
+                  "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                  "title": "国税庁法人番号公表サイト・和布崎神社",
+                  "url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=9310005006993"
+                },
+                {
+                  "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                  "checked_at": "2026-11-30T08:18:33.518125+00:00",
+                  "corporate_number": "9310005006993",
+                  "excerpt": "和布﨑神社",
+                  "image_id": "00096602",
+                  "locator": "法人9310005006993の名称欄から表示される外字画像",
+                  "method": "visual_inspection_of_official_image",
+                  "name_raw": "和布﨑神社",
+                  "page_hash": "5d22c0000642652a9c74f9962b2e27a52922604bd6f581ddf7c71e44c04b3baa",
+                  "source_kind": "government_corporate_name_image",
+                  "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                  "title": "国税庁・和布﨑神社の外字画像",
+                  "url": "https://www.houjin-bangou.nta.go.jp/image?imageid=00096602"
+                },
+                {
+                  "checked_at": "2026-11-30T08:17:27.577176+00:00",
+                  "excerpt": "和布崎神社",
+                  "locator": "本文冒頭にある神社名と語幹かな",
+                  "name_raw": "和布崎神社",
+                  "page_hash": "f0626fdc53c7a5a601195269e69c3860eb4b8e696a4680963987dcfce0c8f0d0",
+                  "published_stem": "めざき",
+                  "reading_scope": "partial_name",
+                  "source_kind": "tourism_association_reference",
+                  "title": "五島の島たび・福江島の和布崎神社",
+                  "url": "https://goto.nagasaki-tabinet.com/feature/gotominami_23_3"
+                },
+                {
+                  "address_raw": "五島市奥浦町1514番地",
+                  "checked_at": "2026-11-10T12:26:21.621548+00:00",
+                  "excerpt": "和布崎神社 ／ 五島市奥浦町1514番地",
+                  "locator": "table[1] tr[31]",
+                  "name_raw": "和布崎神社",
+                  "page_hash": "c61a0076d5684bc0689137e891c23a5e631a85966c169397707294212f3d80ec",
+                  "source_kind": "official_agency",
+                  "title": "神社庁の掲載原欄",
+                  "url": "https://nagasaki-jinjacho.or.jp/shimogotou.html"
+                }
+              ],
+              "status": "verified"
+            }
+          },
           "listing_url": "https://nagasaki-jinjacho.or.jp/shimogotou.html",
           "name_raw": "和布崎神社",
           "normalization": [
@@ -65019,11 +65176,11 @@
             "katakana to hiragana"
           ],
           "page_hash": "c61a0076d5684bc0689137e891c23a5e631a85966c169397707294212f3d80ec",
-          "reading": "",
+          "reading": "めざきじんじゃ",
           "reading_raw": "",
-          "reading_source_kind": "agency",
-          "reading_url": "https://nagasaki-jinjacho.or.jp/shimogotou.html",
-          "reason": "missing agency reading",
+          "reading_source_kind": "reference",
+          "reading_url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=9310005006993",
+          "reason": "",
           "research": {
             "additional_source_reviews": [
               {
@@ -65058,6 +65215,20 @@
             "prefecture_code": "42",
             "reading_raw": "",
             "reason": "missing agency reading",
+            "resolution": {
+              "previous_status": "pending",
+              "reading": "めざきじんじゃ",
+              "reason": "",
+              "status": "verified"
+            },
+            "resolution_history": [
+              {
+                "previous_status": "pending",
+                "reading": "めざきじんじゃ",
+                "reason": "",
+                "status": "verified"
+              }
+            ],
             "status": "unfinished",
             "surface": "和布崎神社",
             "wikipedia_article_refs": [],
@@ -65088,7 +65259,7 @@
             "status": "pending",
             "surface": "和布崎神社"
           },
-          "status": "pending",
+          "status": "verified",
           "surface": "和布崎神社"
         },
         {

@@ -515,6 +515,29 @@ def _joined_official_reading(ref,correction,facility,entry):
 # Inspected publications linking a full shrine reading to a specific site.
 # Each distinct source keeps its actual name, address and reading fields.
 _PUBLISHED_READING_PAIRS = {
+    ('01', '珸瑶瑁金刀比羅神社', '根室市珸瑶瑁1丁目128番地'): (
+        dict(url='https://www.nemuro-kotohira.com/%E6%A0%B9%E5%AE%A4%E3%81%AE%E7%A5%9E%E7%A4%BE/',
+             source_kind='official_shrine', locator='珸瑤瑁金刀比羅神社の社名・全文かな・鎮座地',
+             name_raw='珸瑤瑁金刀比羅神社', reading_raw='ごようまいことひらじんじゃ',
+             address_raw='根室市珸瑤瑁1丁目128番地',
+             excerpt='珸瑤瑁金刀比羅神社 ／ ごようまいことひらじんじゃ ／ 根室市珸瑤瑁1丁目128番地'),
+        dict(url='https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=7460405000071',
+             source_kind='government_corporate_register', locator='最新情報の商号・主たる事務所の所在地',
+             name_raw='珸瑤瑁金刀比羅神社', address_raw='北海道根室市珸瑤瑁１丁目１２８番地',
+             excerpt='珸瑤瑁金刀比羅神社 ／ 北海道根室市珸瑤瑁１丁目１２８番地'),
+    ),
+    ('25', '天御中主命神社', '近江八幡市大字中之庄612番地'): (
+        dict(url='https://www.shiga-jinjacho.jp/ycBBS/Board.cgi/02_jinja_db/db/ycDB_02jinja-pc-detail.html?mode:view=1&view:oid=279',
+             source_kind='official_agency', locator='詳細279の名称見出し・全文カナ・鎮座地',
+             name_raw='天御中主命神社', reading_raw='アメノミナカヌシノミコトジンジャ',
+             address_raw='滋賀県近江八幡市大字中之庄612番地612',
+             excerpt='天御中主命神社 ／ アメノミナカヌシノミコトジンジャ ／ 滋賀県近江八幡市大字中之庄612番地612'),
+        dict(url='https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1160005007164',
+             source_kind='government_corporate_register', locator='最新情報の商号・フリガナ・主たる事務所の所在地',
+             name_raw='天御中主命神社', reading_raw='アメノミナカヌシノミコトジンジャ',
+             address_raw='滋賀県近江八幡市中之庄町６１２番地',
+             excerpt='天御中主命神社 ／ アメノミナカヌシノミコトジンジャ ／ 滋賀県近江八幡市中之庄町６１２番地'),
+    ),
     ('26', '京都大神宮', '京都市下京区寺町通四条下ル貞安前ノ町622'): (
         dict(url='https://powerspot-jinja.jp/kyoto-daijingu/', source_kind='independent_site_visit',
              locator='記事の社名、歴史の読み方、アクセスの住所', name_raw='京都大神宮',

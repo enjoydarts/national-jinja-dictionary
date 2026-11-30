@@ -1334,6 +1334,14 @@ Code for FUKUIが公開する日本遺産の104ストーリー・構成文化財
 
 齋宮神社は「さいぐうじんじゃ」と「さいくうじんじゃ」、善長寺町の大原神社は「おおはらじんしゃ」と「おおはらじんじゃ」が資料間で異なります。北向虫八幡宮社は市の調査票の社名とかなが「北向虫八幡宮」に対応し、下鳥羽の飛鳥田神社は現地記事に二つの全文かながあります。この4登録は保留を継続しました。[齋宮神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2130005001565)・[京都歴史散策マップ](https://www.city.kyoto.lg.jp/bunshi/cmsfiles/contents/0000120/120267/02.pdf)・[大原神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2130005001508)・[綾傘鉾保存会](https://ayakasahoko.or.jp/ooharaandoobara/)・[北向虫八幡宮の市調査票](https://keikan-gis.city.kyoto.lg.jp/Filing_keikan/g5_keikankoho/598.pdf)・[下鳥羽の飛鳥田神社の記事](https://www.buccyake-kojiki.com/archives/1070538656.html)
 
+### 全国の日次法人差分と北海道・滋賀・長崎の読み（2026-11-30）
+
+国税庁の11月30日付Unicode CSVは公開鍵で電子署名を検証しました。差分2,099行のうち、閉鎖・非表示などを除くその他の設立登記法人111行を、全国28都道府県の保留9,155登録と比較しました。同じ都道府県・社名の候補は0件です。錦山天満宮サイトのリンク集は、市町村欄付きの37都道府県280リンクを比較し、社名と市町村が対応する3候補を確認しました。文化庁の検索「神社」は2,339件で、初頁の文化財明細17リンクを確認しました。[国税庁の日次差分](https://www.houjin-bangou.nta.go.jp/download/sabun/)・[署名検証用の公開鍵](https://www.houjin-bangou.nta.go.jp/pc/download/kokaikagi/index.html)・[全国神社リンク集](https://www.nishikiyama.or.jp/zenlink.htm)・[国指定文化財等データベース](https://kunishitei.bunka.go.jp/bsys/index/)
+
+根室市では、根室金刀比羅神社の案内から珸瑶瑁金刀比羅神社と市杵島神社の全文かなを確認し、珸瑶瑁1丁目128と弁天島2の地番を法人個票・現地資料と照合しました。前者の公式案内と法人個票は「瑤」、北海道神社庁の掲載は「瑶」です。滋賀県近江八幡市の天御中主命神社は、神社庁詳細と中之庄町612の法人個票で同じ全文かなを確認し、神社庁詳細の「612番地612」を原欄に保持しました。[根室の神社公式案内](https://www.nemuro-kotohira.com/%E6%A0%B9%E5%AE%A4%E3%81%AE%E7%A5%9E%E7%A4%BE/)・[市杵島神社の現地資料](https://www.moiwa-orosi.com/entry/2024/08/08/190000)・[滋賀県神社庁の詳細279](https://www.shiga-jinjacho.jp/ycBBS/Board.cgi/02_jinja_db/db/ycDB_02jinja-pc-detail.html?mode:view=1&view:oid=279)・[天御中主命神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1160005007164)
+
+五島市では、奥浦町1514の和布崎神社の法人フリガナ「メザキジンジャ」を確認し、外字画像の「﨑」を記録しました。田ノ浦神社は個別紹介の全文かなと田ノ浦町308番を神社庁・法人個票と照合しました。今回の補完は3道県の5登録で、全国の保留は**9,155 → 9,150登録**です。箭根森八幡宮は観光協会資料の部分かな、津田八幡神社は民間紹介の分割ルビを記録し、保留を継続しました。[和布崎神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=9310005006993)・[田ノ浦神社の個別紹介](https://jinjafan.jp/4200798/)・[田ノ浦神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2310005006942)
+
 ## 施設公式の読みと所在地が別ページにある資料
 
 [和布刈神社の公式説明](https://www.mekarijinja.com/about)の「めかりじんじゃ」、[戸上神社の公式ルビ](https://tonoe-jinja.jp/about/)の「とのえじんじゃ」、[生立八幡宮の公式紹介](https://oitatuhatimangu-official.amebaownd.com/)の「おいたつはちまんぐう」を確認しています。戸上神社・生立八幡宮は住所をそれぞれの公式アクセスページで照合し、読み確認ページへ住所を転記せず、別の出典レコードとして保持します。神社庁の実リンクと観測した転送、URL範囲、掲載名・番地の一致を補正記録に保存しています。
