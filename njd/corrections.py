@@ -515,6 +515,16 @@ def _joined_official_reading(ref,correction,facility,entry):
 # Inspected publications linking a full shrine reading to a specific site.
 # Each distinct source keeps its actual name, address and reading fields.
 _PUBLISHED_READING_PAIRS = {
+    ('26', '京都大神宮', '京都市下京区寺町通四条下ル貞安前ノ町622'): (
+        dict(url='https://powerspot-jinja.jp/kyoto-daijingu/', source_kind='independent_site_visit',
+             locator='記事の社名、歴史の読み方、アクセスの住所', name_raw='京都大神宮',
+             reading_raw='きょうとだいじんぐう', address_raw='京都府京都市下京区寺町通四条下る貞安前之町622番',
+             excerpt='京都大神宮 ／ きょうとだいじんぐう ／ 京都府京都市下京区寺町通四条下る貞安前之町622番'),
+        dict(url='https://kyotodaijingu.jp/', source_kind='official_shrine',
+             locator='トップページの名称とお問い合わせの所在地', name_raw='京都大神宮',
+             address_raw='京都府京都市下京区寺町通四条下る貞安前之町622番',
+             excerpt='京都大神宮 ／ 京都府京都市下京区寺町通四条下る貞安前之町622番'),
+    ),
     ('23', '尾張大國靈神社', '愛知県稲沢市国府宮1丁目1番1号'): (
         dict(url='https://aichinavi.jp/member/%E5%B0%BE%E5%BC%B5%E5%A4%A7%E5%9C%8B%E9%9C%8A%E7%A5%9E%E7%A4%BE',
              source_kind='association_reference', locator='会員紹介の名称・全文かなと基本情報の所在地',

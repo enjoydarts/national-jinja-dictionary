@@ -11175,6 +11175,61 @@
                 "literal_printed_locality_pairs": 0,
                 "name_comparison_pairs": 0,
                 "new_name_comparison_pairs": 0
+              },
+              {
+                "adopted": false,
+                "checked_at": "2026-11-30T08:06:21.543802+00:00",
+                "entry_id": "6add3893-a798-508f-aa3f-81fc093e2bbd",
+                "evidence_attempt": "kyoto_city_reading_followup_20261130",
+                "expected_source_hash": "1d0b5e15f90c00b5e9d77ff942222a17148b6b9f05e7659d37171dd7f49c8bd8",
+                "observation": "庁の齋宮神社と法人の斉宮神社、観光協会の斎宮神社は嵯峨野宮ノ元町34で対応。法人・観光協会の「さいぐう」と市の地図の「さいくう」が相違する。",
+                "references": [
+                  {
+                    "address_raw": "京都府京都市右京区嵯峨野宮ノ元町３４番地",
+                    "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                    "checked_at": "2026-11-30T08:01:56.071375+00:00",
+                    "corporate_number": "2130005001565",
+                    "excerpt": "斉宮神社 ／ サイグウジンジャ ／ 京都府京都市右京区嵯峨野宮ノ元町３４番地",
+                    "locator": "最新情報の商号・主たる事務所の所在地・フリガナ",
+                    "name_raw": "斉宮神社",
+                    "page_hash": "32c043a6f562f5fa6508d7b40bfadd3023b4946f3320316eaa0ecb93934003f3",
+                    "reading_raw": "サイグウジンジャ",
+                    "reading_scope": "full_name",
+                    "source_kind": "government_corporate_register",
+                    "source_publisher": "国税庁",
+                    "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                    "title": "国税庁法人番号公表サイト・斉宮神社",
+                    "url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2130005001565"
+                  },
+                  {
+                    "address_raw": "京都市右京区嵯峨野宮ノ元町34",
+                    "checked_at": "2026-11-30T08:01:51.225007+00:00",
+                    "excerpt": "斎宮神社 ／ さいぐうじんじゃ ／ 京都市右京区嵯峨野宮ノ元町34",
+                    "locator": "基本情報の正式名称・よみがな・住所",
+                    "name_raw": "斎宮神社",
+                    "page_hash": "6ea88cab4bf5525b32449b01379a5e968cd4db21d18a1628a4ae2f5a3cb1bd2f",
+                    "reading_raw": "さいぐうじんじゃ",
+                    "reading_scope": "full_name",
+                    "source_kind": "association_reference",
+                    "source_publisher": "京都市観光協会",
+                    "title": "京都観光Navi・斎宮神社",
+                    "url": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=621"
+                  },
+                  {
+                    "checked_at": "2026-11-30T08:01:57.064930+00:00",
+                    "excerpt": "斎宮神社 ／ さいくうじんじゃ",
+                    "locator": "裏面・おすすめルート斎宮神社の見出し",
+                    "name_raw": "斎宮神社",
+                    "page_hash": "2f584ab3b6a5df218113c477ce51e707acfafc0534d08400a46be3bab5bed12f",
+                    "reading_raw": "さいくうじんじゃ",
+                    "reading_scope": "full_name",
+                    "source_kind": "municipal_reference",
+                    "source_publisher": "京都市・京都市埋蔵文化財研究所",
+                    "title": "京都歴史散策マップ・千代の古道",
+                    "url": "https://www.city.kyoto.lg.jp/bunshi/cmsfiles/contents/0000120/120267/02.pdf"
+                  }
+                ],
+                "status": "pending"
               }
             ],
             "address": "京都市右京区嵯峨野宮ノ元町34",
@@ -21588,12 +21643,87 @@
           "surface": "大將軍神社"
         },
         {
-          "checked_at": "2026-11-09T08:51:04.560902+00:00",
+          "checked_at": "2026-11-30T08:01:55.899012+00:00",
           "evidence": "京都府神社庁の同一一覧行に掲載名「氷室神社」、郵便番号「603-8855」、所在地「京都市北区西賀茂氷室町」を明記。全文読みの独立欄は当該行にない。",
           "facility_id": "cf780bf0-25f1-5bc1-b62a-15de505f2285",
           "fetched_at": "2026-11-09T08:51:04.560902+00:00",
           "id": "fc99a39a-4980-5d83-a26b-fc00d08894da",
-          "judgments": {},
+          "judgments": {
+            "corrections": {
+              "changes": {
+                "reading": "ひむろじんじゃ"
+              },
+              "expected_source_hash": "e758de9d34df9d7a251f68338de0232240c77c28e2ef3334c096aae80f9d37f1",
+              "facility_id": "cf780bf0-25f1-5bc1-b62a-15de505f2285",
+              "identity_match": {
+                "agency_address": "京都市北区西賀茂氷室町",
+                "agency_name": "氷室神社",
+                "reference_address": "京都市北区西賀茂氷室町",
+                "reference_name": "氷室神社"
+              },
+              "original": {
+                "address": "京都市北区西賀茂氷室町",
+                "listing_url": "http://www.kyoto-jinjacho.or.jp/shrine/03.html",
+                "name_raw": "氷室神社",
+                "reading_raw": ""
+              },
+              "reason": "現地紹介の独立した神社名・全文かな、国税庁個票の西賀茂氷室町を神社庁の同名・同町の行と照合。京都市歴史資料館が栗栖野氷室に付随する神社として示す施設に対応する。",
+              "references": [
+                {
+                  "address_raw": "京都市北区西賀茂氷室町",
+                  "checked_at": "2026-11-30T08:01:55.899012+00:00",
+                  "excerpt": "氷室神社 ／ ひむろじんじゃ ／ 京都市北区西賀茂氷室町",
+                  "locator": "神社名・読みと所在地の隣接セル",
+                  "name_raw": "氷室神社",
+                  "page_hash": "b5822323746418001aee13305a47ff9eb2bb2964fb1642250c69d8e6c181ebaf",
+                  "reading_raw": "ひむろじんじゃ",
+                  "reading_scope": "full_name",
+                  "source_kind": "independent_site_visit",
+                  "title": "口丹波の社・氷室神社",
+                  "url": "https://kuchitanshrine.my.coocan.jp/himurojinja.html"
+                },
+                {
+                  "address_raw": "京都府京都市北区西賀茂氷室町",
+                  "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                  "checked_at": "2026-11-30T08:01:58.169489+00:00",
+                  "corporate_number": "1130005001632",
+                  "excerpt": "氷室神社 ／ 京都府京都市北区西賀茂氷室町",
+                  "locator": "最新情報の商号・主たる事務所の所在地",
+                  "name_raw": "氷室神社",
+                  "page_hash": "76c8f575df8dfa4a737a73e835bca08a15355ee36c7d215b73c4928ce377c859",
+                  "source_kind": "government_corporate_register",
+                  "source_publisher": "国税庁",
+                  "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                  "title": "国税庁法人番号公表サイト・氷室神社",
+                  "url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1130005001632"
+                },
+                {
+                  "address_raw": "北区西賀茂氷室町",
+                  "checked_at": "2026-11-30T08:01:57.196652+00:00",
+                  "excerpt": "氷室神社境内及び氷室跡 ／ 北区西賀茂氷室町",
+                  "locator": "本文の氷室神社、所在地と史跡の説明",
+                  "name_raw": "氷室神社境内及び氷室跡",
+                  "page_hash": "41b5e686e75c511865c309c90b056336fdc8a632fa4773f797756db977982486",
+                  "source_kind": "municipal_reference",
+                  "source_publisher": "京都市",
+                  "title": "京都市歴史資料館・KI049 氷室跡",
+                  "url": "https://www2.city.kyoto.lg.jp/somu/rekishi/fm/ishibumi/html/ki049.html"
+                },
+                {
+                  "address_raw": "京都市北区西賀茂氷室町",
+                  "checked_at": "2026-11-09T08:51:04.560902+00:00",
+                  "excerpt": "氷室神社 ／ 京都市北区西賀茂氷室町",
+                  "locator": "tr global occurrence=24; four direct td.gr12/td.shlist name/postal/address/phone",
+                  "name_raw": "氷室神社",
+                  "page_hash": "49310fdda3218b0f71c37161e84760bc5a21bc0cabd28fb2c72e814e137fae50",
+                  "source_kind": "official_agency",
+                  "title": "京都府神社庁の掲載原欄",
+                  "url": "http://www.kyoto-jinjacho.or.jp/shrine/03.html"
+                }
+              ],
+              "status": "verified"
+            }
+          },
           "listing_url": "http://www.kyoto-jinjacho.or.jp/shrine/03.html",
           "name_raw": "氷室神社",
           "normalization": [
@@ -21601,11 +21731,11 @@
             "katakana to hiragana"
           ],
           "page_hash": "49310fdda3218b0f71c37161e84760bc5a21bc0cabd28fb2c72e814e137fae50",
-          "reading": "",
+          "reading": "ひむろじんじゃ",
           "reading_raw": "",
-          "reading_source_kind": "agency",
-          "reading_url": "http://www.kyoto-jinjacho.or.jp/shrine/03.html",
-          "reason": "missing agency reading",
+          "reading_source_kind": "reference",
+          "reading_url": "https://kuchitanshrine.my.coocan.jp/himurojinja.html",
+          "reason": "",
           "research": {
             "additional_source_reviews": [
               {
@@ -21632,6 +21762,57 @@
                 "literal_printed_locality_pairs": 0,
                 "name_comparison_pairs": 0,
                 "new_name_comparison_pairs": 0
+              },
+              {
+                "adopted": true,
+                "checked_at": "2026-11-30T08:06:21.543802+00:00",
+                "entry_id": "fc99a39a-4980-5d83-a26b-fc00d08894da",
+                "evidence_attempt": "kyoto_city_reading_followup_20261130",
+                "expected_source_hash": "e758de9d34df9d7a251f68338de0232240c77c28e2ef3334c096aae80f9d37f1",
+                "observation": "現地紹介の独立した神社名・全文かな、国税庁個票の西賀茂氷室町を神社庁の同名・同町の行と照合。京都市歴史資料館が栗栖野氷室に付随する神社として示す施設に対応する。",
+                "references": [
+                  {
+                    "address_raw": "京都市北区西賀茂氷室町",
+                    "checked_at": "2026-11-30T08:01:55.899012+00:00",
+                    "excerpt": "氷室神社 ／ ひむろじんじゃ ／ 京都市北区西賀茂氷室町",
+                    "locator": "神社名・読みと所在地の隣接セル",
+                    "name_raw": "氷室神社",
+                    "page_hash": "b5822323746418001aee13305a47ff9eb2bb2964fb1642250c69d8e6c181ebaf",
+                    "reading_raw": "ひむろじんじゃ",
+                    "reading_scope": "full_name",
+                    "source_kind": "independent_site_visit",
+                    "title": "口丹波の社・氷室神社",
+                    "url": "https://kuchitanshrine.my.coocan.jp/himurojinja.html"
+                  },
+                  {
+                    "address_raw": "京都府京都市北区西賀茂氷室町",
+                    "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                    "checked_at": "2026-11-30T08:01:58.169489+00:00",
+                    "corporate_number": "1130005001632",
+                    "excerpt": "氷室神社 ／ 京都府京都市北区西賀茂氷室町",
+                    "locator": "最新情報の商号・主たる事務所の所在地",
+                    "name_raw": "氷室神社",
+                    "page_hash": "76c8f575df8dfa4a737a73e835bca08a15355ee36c7d215b73c4928ce377c859",
+                    "source_kind": "government_corporate_register",
+                    "source_publisher": "国税庁",
+                    "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                    "title": "国税庁法人番号公表サイト・氷室神社",
+                    "url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1130005001632"
+                  },
+                  {
+                    "address_raw": "北区西賀茂氷室町",
+                    "checked_at": "2026-11-30T08:01:57.196652+00:00",
+                    "excerpt": "氷室神社境内及び氷室跡 ／ 北区西賀茂氷室町",
+                    "locator": "本文の氷室神社、所在地と史跡の説明",
+                    "name_raw": "氷室神社境内及び氷室跡",
+                    "page_hash": "41b5e686e75c511865c309c90b056336fdc8a632fa4773f797756db977982486",
+                    "source_kind": "municipal_reference",
+                    "source_publisher": "京都市",
+                    "title": "京都市歴史資料館・KI049 氷室跡",
+                    "url": "https://www2.city.kyoto.lg.jp/somu/rekishi/fm/ishibumi/html/ki049.html"
+                  }
+                ],
+                "status": "verified"
               }
             ],
             "address": "京都市北区西賀茂氷室町",
@@ -21646,6 +21827,20 @@
             "prefecture_code": "26",
             "reading_raw": "",
             "reason": "missing agency reading",
+            "resolution": {
+              "previous_status": "pending",
+              "reading": "ひむろじんじゃ",
+              "reason": "",
+              "status": "verified"
+            },
+            "resolution_history": [
+              {
+                "previous_status": "pending",
+                "reading": "ひむろじんじゃ",
+                "reason": "",
+                "status": "verified"
+              }
+            ],
             "status": "unfinished",
             "surface": "氷室神社",
             "wikipedia_article_refs": [],
@@ -21676,7 +21871,7 @@
             "status": "pending",
             "surface": "氷室神社"
           },
-          "status": "pending",
+          "status": "verified",
           "surface": "氷室神社"
         },
         {
@@ -28405,6 +28600,47 @@
                 },
                 "scope": "御中主・社寺探訪の実リンク20主記事と同名候補26組を個別照合。所在地表と下部巡拝一覧を区別し、原全町域の対応を確認。",
                 "status": "same_name_article_not_bound_to_original_locality"
+              },
+              {
+                "adopted": false,
+                "checked_at": "2026-11-30T08:06:21.543802+00:00",
+                "entry_id": "78152849-831b-51be-a7b2-1c3f0c7790e2",
+                "evidence_attempt": "kyoto_city_reading_followup_20261130",
+                "expected_source_hash": "579998a18b11db75bd7daf2742f2cfaa571b42ac8c71cdd72e52dd1a682e3e67",
+                "observation": "善長寺町135の法人個票は「オオハラジンシャ」、善長寺町の同社を会所とする綾傘鉾保存会の見出しは「おおはらじんじゃ」。三和町の同名社は別施設。",
+                "references": [
+                  {
+                    "address_raw": "京都府京都市下京区綾小路室町西入善長寺町１３５番地",
+                    "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                    "checked_at": "2026-11-30T08:02:00.302549+00:00",
+                    "corporate_number": "2130005001508",
+                    "excerpt": "大原神社 ／ オオハラジンシャ ／ 京都府京都市下京区綾小路室町西入善長寺町１３５番地",
+                    "locator": "最新情報の商号・主たる事務所の所在地・フリガナ",
+                    "name_raw": "大原神社",
+                    "page_hash": "033f95bb68fa8ac96a95551edab7b454aced35e1637a3661593515f10273419e",
+                    "reading_raw": "オオハラジンシャ",
+                    "reading_scope": "full_name",
+                    "source_kind": "government_corporate_register",
+                    "source_publisher": "国税庁",
+                    "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                    "title": "国税庁法人番号公表サイト・大原神社",
+                    "url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2130005001508"
+                  },
+                  {
+                    "checked_at": "2026-11-30T08:04:05.618133+00:00",
+                    "excerpt": "大原神社 ／ おおはらじんじゃ",
+                    "locator": "善長寺町と三和町の二社を区別する本文見出し",
+                    "name_raw": "大原神社",
+                    "page_hash": "e5553c1e6a69176b433a5dd2a4e757311b1f0a86d69ceb4c8bc7c9c09c485b92",
+                    "reading_raw": "おおはらじんじゃ",
+                    "reading_scope": "full_name",
+                    "source_kind": "association_reference",
+                    "source_publisher": "綾傘鉾保存会",
+                    "title": "綾傘鉾保存会・大原神社と大原神社",
+                    "url": "https://ayakasahoko.or.jp/ooharaandoobara/"
+                  }
+                ],
+                "status": "pending"
               }
             ],
             "address": "京都市下京区綾小路通室町西善長寺町135",
@@ -28699,12 +28935,86 @@
           "surface": "文子天満宮神社"
         },
         {
-          "checked_at": "2026-11-09T08:51:08.665046+00:00",
+          "checked_at": "2026-11-30T08:04:04.778283+00:00",
           "evidence": "京都府神社庁の同一一覧行に掲載名「京都大神宮」、郵便番号「600-8031」、所在地「京都市下京区寺町通四条下ル貞安前ノ町622」を明記。全文読みの独立欄は当該行にない。",
           "facility_id": "43cc9450-e442-5449-a797-fc00dfe7fab7",
           "fetched_at": "2026-11-09T08:51:08.665046+00:00",
           "id": "6912a25b-fe34-5653-b9d6-1c55332828e6",
-          "judgments": {},
+          "judgments": {
+            "corrections": {
+              "changes": {
+                "reading": "きょうとだいじんぐう"
+              },
+              "expected_source_hash": "316734cc85df0dfd7687eff66eacc513e3be511ac56fc951c9d84cd4a6bf36ae",
+              "facility_id": "43cc9450-e442-5449-a797-fc00dfe7fab7",
+              "identity_match": {
+                "agency_address": "京都市下京区寺町通四条下ル貞安前ノ町622",
+                "agency_name": "京都大神宮",
+                "reference_address": "京都府京都市下京区寺町通四条下る貞安前之町622番",
+                "reference_name": "京都大神宮"
+              },
+              "original": {
+                "address": "京都市下京区寺町通四条下ル貞安前ノ町622",
+                "listing_url": "http://www.kyoto-jinjacho.or.jp/shrine/05.html",
+                "name_raw": "京都大神宮",
+                "reading_raw": ""
+              },
+              "reason": "現地紹介の全文かなと寺町通四条下る貞安前之町622番を、神社庁一覧の実リンク先である神社公式および法人個票で照合。神社庁掲載の貞安前ノ町622の原表記を保持する。",
+              "references": [
+                {
+                  "address_raw": "京都府京都市下京区寺町通四条下る貞安前之町622番",
+                  "checked_at": "2026-11-30T08:04:04.778283+00:00",
+                  "excerpt": "京都大神宮 ／ きょうとだいじんぐう ／ 京都府京都市下京区寺町通四条下る貞安前之町622番",
+                  "locator": "記事の社名、歴史の読み方、アクセスの住所",
+                  "name_raw": "京都大神宮",
+                  "page_hash": "ae138c70cb61e43482229d387f3cd8ca9c9ecfe8db5a92646aaefb3a88bcd8ff",
+                  "reading_raw": "きょうとだいじんぐう",
+                  "reading_scope": "full_name",
+                  "source_kind": "independent_site_visit",
+                  "title": "大阪と京都の神社めぐり・京都大神宮",
+                  "url": "https://powerspot-jinja.jp/kyoto-daijingu/"
+                },
+                {
+                  "address_raw": "京都府京都市下京区寺町通四条下る貞安前之町622番",
+                  "checked_at": "2026-11-30T08:04:04.363771+00:00",
+                  "excerpt": "京都大神宮 ／ 京都府京都市下京区寺町通四条下る貞安前之町622番",
+                  "locator": "トップページの名称とお問い合わせの所在地",
+                  "name_raw": "京都大神宮",
+                  "page_hash": "58124ba840cfe149608f917deed919ed0a429a1ce6d38ed2f0e2ed9c3ce6cf2a",
+                  "source_kind": "official_shrine",
+                  "title": "京都大神宮公式サイト",
+                  "url": "https://kyotodaijingu.jp/"
+                },
+                {
+                  "address_raw": "京都府京都市下京区寺町通四条下る貞安前之町６２２番地",
+                  "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                  "checked_at": "2026-11-30T08:02:04.545580+00:00",
+                  "corporate_number": "4130005001530",
+                  "excerpt": "京都大神宮 ／ 京都府京都市下京区寺町通四条下る貞安前之町６２２番地",
+                  "locator": "最新情報の商号・主たる事務所の所在地",
+                  "name_raw": "京都大神宮",
+                  "page_hash": "4eca5c349d2c935dde72a833b991ab8a70e3e2cb763a07445dfd019fab33e463",
+                  "source_kind": "government_corporate_register",
+                  "source_publisher": "国税庁",
+                  "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                  "title": "国税庁法人番号公表サイト・京都大神宮",
+                  "url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4130005001530"
+                },
+                {
+                  "address_raw": "京都市下京区寺町通四条下ル貞安前ノ町622",
+                  "checked_at": "2026-11-09T08:51:08.665046+00:00",
+                  "excerpt": "京都大神宮 ／ 京都市下京区寺町通四条下ル貞安前ノ町622",
+                  "locator": "tr global occurrence=13; four direct td.gr12/td.shlist name/postal/address/phone",
+                  "name_raw": "京都大神宮",
+                  "page_hash": "53fcc9790131bec1e049a5483b8be18e51a8d13109a1540fbcc5823d97539a42",
+                  "source_kind": "official_agency",
+                  "title": "京都府神社庁の掲載原欄",
+                  "url": "http://www.kyoto-jinjacho.or.jp/shrine/05.html"
+                }
+              ],
+              "status": "verified"
+            }
+          },
           "listing_url": "http://www.kyoto-jinjacho.or.jp/shrine/05.html",
           "name_raw": "京都大神宮",
           "normalization": [
@@ -28712,11 +29022,11 @@
             "katakana to hiragana"
           ],
           "page_hash": "53fcc9790131bec1e049a5483b8be18e51a8d13109a1540fbcc5823d97539a42",
-          "reading": "",
+          "reading": "きょうとだいじんぐう",
           "reading_raw": "",
-          "reading_source_kind": "agency",
-          "reading_url": "http://www.kyoto-jinjacho.or.jp/shrine/05.html",
-          "reason": "missing agency reading",
+          "reading_source_kind": "reference",
+          "reading_url": "https://powerspot-jinja.jp/kyoto-daijingu/",
+          "reason": "",
           "research": {
             "additional_source_reviews": [
               {
@@ -28869,6 +29179,56 @@
                 "observation": "一覧の同名カードと原住所は字の追加/省略・通り表記・地番・別地域等の差が残る。原文を削って一致させず、個別本文未点検のため採用しない。文字列差だけで別施設と断定した結果でもない。",
                 "scope": "残4頁の名称完全一致文字リンク候補だけ。主紹介本文/全別称/全県資料の精査ではない。",
                 "status": "private_index_name_cards_original_address_differences_retained_pending"
+              },
+              {
+                "adopted": true,
+                "checked_at": "2026-11-30T08:06:21.543802+00:00",
+                "entry_id": "6912a25b-fe34-5653-b9d6-1c55332828e6",
+                "evidence_attempt": "kyoto_city_reading_followup_20261130",
+                "expected_source_hash": "316734cc85df0dfd7687eff66eacc513e3be511ac56fc951c9d84cd4a6bf36ae",
+                "observation": "現地紹介の全文かなと寺町通四条下る貞安前之町622番を、神社庁一覧の実リンク先である神社公式および法人個票で照合。神社庁掲載の貞安前ノ町622の原表記を保持する。",
+                "references": [
+                  {
+                    "address_raw": "京都府京都市下京区寺町通四条下る貞安前之町622番",
+                    "checked_at": "2026-11-30T08:04:04.778283+00:00",
+                    "excerpt": "京都大神宮 ／ きょうとだいじんぐう ／ 京都府京都市下京区寺町通四条下る貞安前之町622番",
+                    "locator": "記事の社名、歴史の読み方、アクセスの住所",
+                    "name_raw": "京都大神宮",
+                    "page_hash": "ae138c70cb61e43482229d387f3cd8ca9c9ecfe8db5a92646aaefb3a88bcd8ff",
+                    "reading_raw": "きょうとだいじんぐう",
+                    "reading_scope": "full_name",
+                    "source_kind": "independent_site_visit",
+                    "title": "大阪と京都の神社めぐり・京都大神宮",
+                    "url": "https://powerspot-jinja.jp/kyoto-daijingu/"
+                  },
+                  {
+                    "address_raw": "京都府京都市下京区寺町通四条下る貞安前之町622番",
+                    "checked_at": "2026-11-30T08:04:04.363771+00:00",
+                    "excerpt": "京都大神宮 ／ 京都府京都市下京区寺町通四条下る貞安前之町622番",
+                    "locator": "トップページの名称とお問い合わせの所在地",
+                    "name_raw": "京都大神宮",
+                    "page_hash": "58124ba840cfe149608f917deed919ed0a429a1ce6d38ed2f0e2ed9c3ce6cf2a",
+                    "source_kind": "official_shrine",
+                    "title": "京都大神宮公式サイト",
+                    "url": "https://kyotodaijingu.jp/"
+                  },
+                  {
+                    "address_raw": "京都府京都市下京区寺町通四条下る貞安前之町６２２番地",
+                    "attribution": "出典：国税庁法人番号公表サイト（国税庁）",
+                    "checked_at": "2026-11-30T08:02:04.545580+00:00",
+                    "corporate_number": "4130005001530",
+                    "excerpt": "京都大神宮 ／ 京都府京都市下京区寺町通四条下る貞安前之町６２２番地",
+                    "locator": "最新情報の商号・主たる事務所の所在地",
+                    "name_raw": "京都大神宮",
+                    "page_hash": "4eca5c349d2c935dde72a833b991ab8a70e3e2cb763a07445dfd019fab33e463",
+                    "source_kind": "government_corporate_register",
+                    "source_publisher": "国税庁",
+                    "terms_url": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/",
+                    "title": "国税庁法人番号公表サイト・京都大神宮",
+                    "url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4130005001530"
+                  }
+                ],
+                "status": "verified"
               }
             ],
             "address": "京都市下京区寺町通四条下ル貞安前ノ町622",
@@ -28883,6 +29243,20 @@
             "prefecture_code": "26",
             "reading_raw": "",
             "reason": "missing agency reading",
+            "resolution": {
+              "previous_status": "pending",
+              "reading": "きょうとだいじんぐう",
+              "reason": "",
+              "status": "verified"
+            },
+            "resolution_history": [
+              {
+                "previous_status": "pending",
+                "reading": "きょうとだいじんぐう",
+                "reason": "",
+                "status": "verified"
+              }
+            ],
             "status": "unfinished",
             "surface": "京都大神宮",
             "wikipedia_article_refs": [],
@@ -28913,7 +29287,7 @@
             "status": "pending",
             "surface": "京都大神宮"
           },
-          "status": "pending",
+          "status": "verified",
           "surface": "京都大神宮"
         },
         {
@@ -34800,6 +35174,32 @@
                 },
                 "scope": "御中主・社寺探訪の実リンク20主記事と同名候補20組を個別照合。所在地表と下部巡拝一覧を区別し、原全町域の対応を確認。",
                 "status": "same_name_article_not_bound_to_original_locality"
+              },
+              {
+                "adopted": false,
+                "checked_at": "2026-11-30T08:06:21.543802+00:00",
+                "entry_id": "824da69e-7358-5e2a-bd3f-781b78a23e40",
+                "evidence_attempt": "kyoto_city_reading_followup_20261130",
+                "expected_source_hash": "9d9995d5b98c5fe291500fca258fae70c82b5f2aeee54a436bed82ab18444c03",
+                "observation": "下鳥羽の社に同じ記事で二つの全文かなが示される。横大路柿ノ本町の同名社と区別して保留する。",
+                "references": [
+                  {
+                    "address_raw": "京都府京都市伏見区下鳥羽城ノ越町",
+                    "checked_at": "2026-11-30T08:04:06.540904+00:00",
+                    "excerpt": "飛鳥田神社 ／ 京都府京都市伏見区下鳥羽城ノ越町",
+                    "locator": "記事冒頭の社名・二つの読みと町名",
+                    "name_raw": "飛鳥田神社",
+                    "page_hash": "55fd4a00970c3d34629f5c7c36e27f343926653cb21a32ab395a8b107e84cdd0",
+                    "reading_candidates": [
+                      "あすかだじんじゃ",
+                      "あすかたじんじゃ"
+                    ],
+                    "source_kind": "independent_site_visit",
+                    "title": "神社と古事記・下鳥羽の飛鳥田神社",
+                    "url": "https://www.buccyake-kojiki.com/archives/1070538656.html"
+                  }
+                ],
+                "status": "pending"
               }
             ],
             "address": "京都市伏見区下鳥羽城之越町6",
@@ -36062,6 +36462,31 @@
                 "literal_printed_locality_pairs": 0,
                 "name_comparison_pairs": 0,
                 "new_name_comparison_pairs": 0
+              },
+              {
+                "adopted": false,
+                "checked_at": "2026-11-30T08:06:21.543802+00:00",
+                "entry_id": "bff7ef26-5182-548b-8dcb-06ae083e03a7",
+                "evidence_attempt": "kyoto_city_reading_followup_20261130",
+                "expected_source_hash": "dc1ec092b8502c9e2705afb49e5786dcb0a4842418a45b73134a507db1ac032c",
+                "observation": "所在地は同じ横大路天王後39だが、市調査票の名称と全文かなは末尾に社の付かない北向虫八幡宮に対応する。",
+                "references": [
+                  {
+                    "address_raw": "伏見区横大路天王後39",
+                    "checked_at": "2026-11-30T08:01:50.108016+00:00",
+                    "excerpt": "北向虫八幡宮 ／ きたむかいむしはちまんぐう ／ 伏見区横大路天王後39",
+                    "locator": "寺社No.598の名称・読みと所在地",
+                    "name_raw": "北向虫八幡宮",
+                    "page_hash": "2fa0fa51bcb9082e493ef0ca415939172bea74f536113d8b71f89ba0410f142b",
+                    "reading_raw": "きたむかいむしはちまんぐう",
+                    "reading_scope": "full_name",
+                    "source_kind": "municipal_reference",
+                    "source_publisher": "京都市",
+                    "title": "京都市景観重要建造物等の調査票・寺社No.598",
+                    "url": "https://keikan-gis.city.kyoto.lg.jp/Filing_keikan/g5_keikankoho/598.pdf"
+                  }
+                ],
+                "status": "pending"
               }
             ],
             "address": "京都市伏見区横大路天王後39",

@@ -1328,6 +1328,12 @@ Code for FUKUIが公開する日本遺産の104ストーリー・構成文化財
 
 坂出市の白峰宮は法人フリガナと観光案内で「しろみねぐう」「しらみねぐう」が異なり、長浜市列見町の都久夫須麻神社は神社庁詳細と法人個票で130・131の差があり、保留を継続しました。滋賀県立公文書館所蔵の神社明細帳（明-す-17-2、編次115）の公開画像2枚で旧所在地の字西堂東と社名を確認しました。現在の地番と全文かなは同画像に見つかりませんでした。対馬市峰町佐賀424の和多都美神社と高知県東洋町河内1365の水瀧神社は、各法人個票にフリガナ欄がありませんでした。[坂出市の白峰宮の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1470005003553)・[坂出の観光案内](https://sakaide-kankou.com/spots/900/)・[滋賀県立公文書館の神社明細帳](https://archives.pref.shiga.lg.jp/OPAC/DASch/Details/7979?returl=%2FOPAC%2FDASch%2FResultList)・[列見町の都久夫須麻神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=7160005003934)・[峰町佐賀の和多都美神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1310005006670)・[東洋町の水瀧神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1490005005894)
 
+### 京都市内6登録の読みの再照合（2026-11-30）
+
+北区の氷室神社は、現地紹介の「ひむろじんじゃ」と西賀茂氷室町を神社庁一覧・国税庁個票・京都市歴史資料館の記録と照合しました。下京区の京都大神宮は、現地紹介の「きょうとだいじんぐう」と貞安前之町622を神社の公式サイトと法人個票で確認しました。神社庁の所在地原欄は「貞安前ノ町622」です。2登録を補完し、全国の保留は**9,157 → 9,155登録**です。[氷室神社の現地紹介](https://kuchitanshrine.my.coocan.jp/himurojinja.html)・[京都市歴史資料館・氷室跡](https://www2.city.kyoto.lg.jp/somu/rekishi/fm/ishibumi/html/ki049.html)・[京都大神宮の現地紹介](https://powerspot-jinja.jp/kyoto-daijingu/)・[京都大神宮公式](https://kyotodaijingu.jp/)
+
+齋宮神社は「さいぐうじんじゃ」と「さいくうじんじゃ」、善長寺町の大原神社は「おおはらじんしゃ」と「おおはらじんじゃ」が資料間で異なります。北向虫八幡宮社は市の調査票の社名とかなが「北向虫八幡宮」に対応し、下鳥羽の飛鳥田神社は現地記事に二つの全文かながあります。この4登録は保留を継続しました。[齋宮神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2130005001565)・[京都歴史散策マップ](https://www.city.kyoto.lg.jp/bunshi/cmsfiles/contents/0000120/120267/02.pdf)・[大原神社の法人個票](https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2130005001508)・[綾傘鉾保存会](https://ayakasahoko.or.jp/ooharaandoobara/)・[北向虫八幡宮の市調査票](https://keikan-gis.city.kyoto.lg.jp/Filing_keikan/g5_keikankoho/598.pdf)・[下鳥羽の飛鳥田神社の記事](https://www.buccyake-kojiki.com/archives/1070538656.html)
+
 ## 施設公式の読みと所在地が別ページにある資料
 
 [和布刈神社の公式説明](https://www.mekarijinja.com/about)の「めかりじんじゃ」、[戸上神社の公式ルビ](https://tonoe-jinja.jp/about/)の「とのえじんじゃ」、[生立八幡宮の公式紹介](https://oitatuhatimangu-official.amebaownd.com/)の「おいたつはちまんぐう」を確認しています。戸上神社・生立八幡宮は住所をそれぞれの公式アクセスページで照合し、読み確認ページへ住所を転記せず、別の出典レコードとして保持します。神社庁の実リンクと観測した転送、URL範囲、掲載名・番地の一致を補正記録に保存しています。
